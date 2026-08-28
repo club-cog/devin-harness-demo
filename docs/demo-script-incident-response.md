@@ -24,6 +24,26 @@ nothing merges without them.
 Checks the morning of the meeting: the branch is still on the remote, the fallback
 session still opens, and the seeded endpoint still returns 500 for `window=1`.
 
+## Part 0, optional: two Ask Devin prompts first (3 minutes)
+
+Use this opening with an engineering audience, or when the room needs to see that
+Devin understands the service before it is trusted to diagnose it. Skip it for a
+30 minute executive slot. Both prompts are Ask Devin, read only, no changes.
+
+```
+Which endpoints in this service can return a 5xx from unvalidated query
+parameters? Name the file and line for each.
+```
+
+```
+For /anomalies, what would a triage agent need beyond the code to diagnose a 5xx
+spike, and what is missing from this repository today?
+```
+
+Then move to the alert. The progression the audience should feel is: read only
+discovery, then a scoped diagnosis, then execution under a playbook with a human
+gate in front of it.
+
 ## Part 1: the alert fires (2 minutes)
 
 Screen: a terminal, and the Devin sessions list next to it.
@@ -88,9 +108,9 @@ it is wrong you have read a write-up and lost two minutes."
 Approve in one line, in the same session or a new one with the remediation playbook:
 
 ```
-Diagnosis accepted. Fix it under the remediation playbook: validate at the
-boundary, keep the domain guard, add the regression tests you say are missing,
-and confirm a valid window returns the same anomaly count as before.
+@playbook:playbook-<remediation playbook id> Diagnosis accepted, fix it: validate
+at the boundary, keep the domain guard, add the regression tests you say are
+missing, and confirm a valid window returns the same anomaly count as before.
 ```
 
 Point at, as it happens: the failing test written first, `ruff` and `pytest`
