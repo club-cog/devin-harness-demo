@@ -59,3 +59,8 @@ def test_sample_data_has_anomalies_on_dev_001():
     frame = device_series(read_readings(), "dev-001")
     report = find_anomalies(frame, "temperature_c")
     assert report.timestamps, "sample data is expected to contain injected spikes"
+
+
+def test_find_anomalies_window_zero_is_rejected_not_defaulted():
+    with pytest.raises(ValueError):
+        find_anomalies(_frame([40.0] * 60), "temperature_c", window=0)

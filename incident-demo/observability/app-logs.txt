@@ -1,0 +1,34 @@
+# Synthetic application logs, sensor-analytics, prod, 2026-08-28.
+# Trimmed to the incident window. Framework frames removed from the traceback,
+# as most log pipelines do.
+
+2026-08-28T08:47:10Z INFO  sensor-analytics deploy version=0.1.0+build.418 replicas=4
+2026-08-28T08:47:26Z INFO  uvicorn running on 0.0.0.0:8000
+2026-08-28T08:52:03Z INFO  GET /anomalies?device_id=dev-001&window=12 200 caller=fleet-dashboard/2.14.0 duration_ms=41
+2026-08-28T08:58:44Z INFO  GET /summary?device_id=dev-002 200 caller=maintenance-scheduler/1.8.2 duration_ms=33
+2026-08-28T09:02:41Z ERROR GET /anomalies?device_id=dev-001&window=1 500 caller=fleet-dashboard/2.14.0 duration_ms=28 request_id=9c3f21ab
+Traceback (most recent call last):
+  File "/app/src/sensor_analytics/api.py", line 55, in anomalies
+    report = find_anomalies(frame, column, window=window)
+  File "/app/src/sensor_analytics/analysis.py", line 90, in find_anomalies
+    mean, std = rolling_baseline(series, window)
+  File "/app/src/sensor_analytics/analysis.py", line 67, in rolling_baseline
+    raise ValueError("window must be at least 2")
+ValueError: window must be at least 2
+2026-08-28T09:02:58Z ERROR GET /anomalies?device_id=dev-002&window=1 500 caller=fleet-dashboard/2.14.0 duration_ms=26 request_id=1d77e40c
+2026-08-28T09:03:12Z INFO  GET /anomalies?device_id=dev-001&window=0 200 caller=maintenance-scheduler/1.8.2 duration_ms=39 response_window=12
+2026-08-28T09:03:12Z WARN  maintenance-scheduler requested window=0, response reported window=12
+2026-08-28T09:04:30Z ERROR GET /anomalies?device_id=dev-001&window=1 500 caller=fleet-dashboard/2.14.0 duration_ms=27 request_id=44a91b7e
+2026-08-28T09:05:00Z INFO  GET /anomalies?device_id=dev-002&window=24 200 caller=fleet-dashboard/2.14.0 duration_ms=44
+2026-08-28T09:07:51Z ERROR GET /anomalies?device_id=dev-001&window=1 500 caller=fleet-dashboard/2.14.0 duration_ms=25 request_id=b0e5c2d9
+2026-08-28T09:09:04Z INFO  GET /anomalies?device_id=dev-002&window=0 200 caller=maintenance-scheduler/1.8.2 duration_ms=37 response_window=12
+2026-08-28T09:09:04Z WARN  maintenance-scheduler requested window=0, response reported window=12
+2026-08-28T09:12:19Z ERROR GET /anomalies?device_id=dev-001&window=1 500 caller=fleet-dashboard/2.14.0 duration_ms=24 request_id=7f18d3aa
+2026-08-28T09:14:03Z ERROR GET /anomalies?device_id=dev-001&window=1 500 caller=fleet-dashboard/2.14.0 duration_ms=29 request_id=e2c0b641
+2026-08-28T09:14:22Z WARN  error budget for GET /anomalies consumed 61% of the 5 minute burn allowance
+
+# Context worth noticing while triaging:
+# - Every 500 carries window=1. window=12 and window=24 are fine.
+# - window=0 does not fail. It returns 200 with response_window=12, which means
+#   the caller asked for one thing and got another. No alert fires on that path.
+# - fleet-dashboard 2.14.0 started sending window=1 shortly after the 08:47 deploy.

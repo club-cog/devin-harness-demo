@@ -1,0 +1,42 @@
+{
+  "alert_id": "1284517",
+  "alert_transition": "Triggered",
+  "alert_title": "[P2] sensor-analytics: HTTP 5xx rate above 2% on /anomalies",
+  "alert_type": "error",
+  "date": "2026-08-28T09:14:22Z",
+  "org": {"id": "409821", "name": "acme-platform"},
+  "monitor": {
+    "name": "sensor-analytics 5xx rate",
+    "query": "sum(last_5m):sum:trace.fastapi.request.errors{service:sensor-analytics,resource_name:get_/anomalies}.as_count() / sum:trace.fastapi.request.hits{service:sensor-analytics,resource_name:get_/anomalies}.as_count() > 0.02",
+    "threshold": 0.02,
+    "observed": 0.061,
+    "priority": "P2"
+  },
+  "scope": {
+    "service": "sensor-analytics",
+    "env": "prod",
+    "version": "0.1.0",
+    "resource_name": "GET /anomalies",
+    "kube_namespace": "analytics"
+  },
+  "impact": {
+    "error_count_last_15m": 431,
+    "affected_callers": ["fleet-dashboard", "maintenance-scheduler"],
+    "first_seen": "2026-08-28T09:02:41Z"
+  },
+  "links": {
+    "monitor": "https://app.datadoghq.example/monitors/1284517",
+    "logs": "incident-demo/observability/app-logs.txt",
+    "trace": "incident-demo/observability/trace-summary.md",
+    "runbook": "incident-demo/runbooks/anomalies-endpoint.md"
+  },
+  "recent_deploys": [
+    {
+      "service": "sensor-analytics",
+      "version": "0.1.0+build.418",
+      "deployed_at": "2026-08-28T08:47:10Z",
+      "git_branch": "demo/incident-SEEDED",
+      "note": "branch name is rewritten by scripts/seed_incident.sh"
+    }
+  ]
+}

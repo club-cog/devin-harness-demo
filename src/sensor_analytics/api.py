@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import asdict
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 
 from sensor_analytics.analysis import InsufficientDataError, find_anomalies, summarise
 from sensor_analytics.config import DEFAULT_CONFIG
@@ -42,7 +42,7 @@ def summary(device_id: str) -> dict[str, object]:
 def anomalies(
     device_id: str,
     column: str = "temperature_c",
-    window: int = DEFAULT_CONFIG.anomaly_window,
+    window: int = Query(default=DEFAULT_CONFIG.anomaly_window, ge=2),
 ) -> dict[str, object]:
     if column not in SIGNALS:
         raise HTTPException(status_code=400, detail=f"unknown column: {column}")

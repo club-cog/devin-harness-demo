@@ -80,7 +80,7 @@ def find_anomalies(
     The frame needs ``timestamp`` and ``column``. Samples without a full
     rolling window are not evaluated and are counted in ``n_dropped``.
     """
-    window = window or config.anomaly_window
+    window = config.anomaly_window if window is None else window
     series = frame[column]
     n_total = len(series)
     if n_total < max(window, config.min_samples):

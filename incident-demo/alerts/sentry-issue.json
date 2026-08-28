@@ -1,0 +1,51 @@
+{
+  "id": "5518042931",
+  "shortId": "SENSOR-ANALYTICS-3F",
+  "title": "ValueError: window must be at least 2",
+  "culprit": "sensor_analytics.analysis in rolling_baseline",
+  "level": "error",
+  "status": "unresolved",
+  "count": 431,
+  "userCount": 12,
+  "firstSeen": "2026-08-28T09:02:41Z",
+  "lastSeen": "2026-08-28T09:14:03Z",
+  "project": {"slug": "sensor-analytics", "environment": "prod"},
+  "metadata": {
+    "type": "ValueError",
+    "value": "window must be at least 2",
+    "function": "rolling_baseline"
+  },
+  "tags": {
+    "release": "0.1.0+build.418",
+    "server_name": "sensor-analytics-7d9f4c8b6-mq2xp",
+    "url": "https://api.acme.example/anomalies?device_id=dev-001&window=1",
+    "handled": "no"
+  },
+  "entries": [
+    {
+      "type": "exception",
+      "data": {
+        "type": "ValueError",
+        "value": "window must be at least 2",
+        "stacktrace": [
+          "File \"sensor_analytics/api.py\", line 55, in anomalies",
+          "    report = find_anomalies(frame, column, window=window)",
+          "File \"sensor_analytics/analysis.py\", line 90, in find_anomalies",
+          "    mean, std = rolling_baseline(series, window)",
+          "File \"sensor_analytics/analysis.py\", line 67, in rolling_baseline",
+          "    raise ValueError(\"window must be at least 2\")"
+        ]
+      }
+    },
+    {
+      "type": "request",
+      "data": {
+        "method": "GET",
+        "url": "https://api.acme.example/anomalies",
+        "query": [["device_id", "dev-001"], ["window", "1"]],
+        "headers": [["user-agent", "fleet-dashboard/2.14.0"]]
+      }
+    }
+  ],
+  "permalink": "https://sentry.example/organizations/acme/issues/5518042931/"
+}

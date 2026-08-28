@@ -30,3 +30,8 @@ def test_summary_unknown_device_is_404():
 def test_anomalies_rejects_unknown_column():
     response = client.get("/anomalies", params={"device_id": "dev-001", "column": "pressure_pa"})
     assert response.status_code == 400
+
+
+def test_anomalies_rejects_window_below_two():
+    response = client.get("/anomalies", params={"device_id": "dev-001", "window": 1})
+    assert response.status_code == 422
