@@ -1,0 +1,23 @@
+{
+  "incident": {
+    "id": "PXK4T9A",
+    "incident_number": 8421,
+    "title": "[P2] sensor-analytics: HTTP 5xx rate above 2% on /anomalies",
+    "status": "resolved",
+    "urgency": "high",
+    "created_at": "2026-08-28T09:14:30Z",
+    "resolved_at": "2026-08-28T10:41:12Z",
+    "service": {"id": "PS9QW2M", "summary": "sensor-analytics"},
+    "escalation_policy": {"id": "PEQ7L3B", "summary": "Platform on-call"},
+    "assignments": [{"assignee": "on-call engineer, platform rota"}],
+    "log_entries": [
+      {"at": "2026-08-28T09:14:30Z", "type": "trigger", "summary": "Triggered by Datadog monitor 1284517"},
+      {"at": "2026-08-28T09:15:02Z", "type": "annotate", "summary": "Devin triage session started from the alert webhook"},
+      {"at": "2026-08-28T09:23:47Z", "type": "annotate", "summary": "Devin posted root cause: unvalidated window query parameter, culprit commit identified"},
+      {"at": "2026-08-28T09:31:15Z", "type": "acknowledge", "summary": "On-call acknowledged and accepted the diagnosis"},
+      {"at": "2026-08-28T10:12:38Z", "type": "annotate", "summary": "Fix PR opened by Devin, tests green"},
+      {"at": "2026-08-28T10:41:12Z", "type": "resolve", "summary": "Fix deployed, error rate back to zero"}
+    ]
+  },
+  "note": "Synthetic record. Timestamps show the shape of the timeline the postmortem step is built from."
+}
