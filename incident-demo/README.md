@@ -71,6 +71,9 @@ fallback if the live run is slow or the room's network is unreliable.
 
 ## Cleaning up
 
+Substitute the branch name the seed script printed for `demo/incident-<stamp>`,
+and skip the second line if you never pushed it.
+
 ```bash
 git branch -D demo/incident-<stamp>
 git push origin --delete demo/incident-<stamp>

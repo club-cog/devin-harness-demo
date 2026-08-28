@@ -30,6 +30,18 @@ if [ -n "$(git status --porcelain)" ]; then
   exit 1
 fi
 
+for marker in \
+  'src/sensor_analytics/api.py:ge=2' \
+  'src/sensor_analytics/analysis.py:window is None' \
+  'tests/test_api.py:def test_anomalies_rejects_window_below_two():' \
+  'tests/test_analysis.py:def test_find_anomalies_window_zero_is_rejected_not_defaulted():'; do
+  file="${marker%%:*}"
+  if ! grep -qF -- "${marker#*:}" "$file"; then
+    echo "$file: expected code not found, is this branch already seeded?" >&2
+    exit 1
+  fi
+done
+
 git checkout -q -b "$branch"
 
 python3 - <<'PY'
@@ -91,6 +103,7 @@ The broken behaviour is now live on this branch:
 
   uv sync --extra dev
   uv run uvicorn sensor_analytics.api:app --port 8000 &
+  sleep 3
   curl -s -o /dev/null -w '%{http_code}\n' 'http://localhost:8000/anomalies?device_id=dev-001&window=1'   # 500
   curl -s 'http://localhost:8000/anomalies?device_id=dev-001&window=0' | head -c 120                      # 200, window: 12
 

@@ -77,12 +77,17 @@ def main() -> int:
         return 0
 
     body = json.dumps({"alert": payload, "prompt": prompt}).encode()
-    request = urllib.request.Request(
-        webhook,
-        data=body,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
+    try:
+        request = urllib.request.Request(
+            webhook,
+            data=body,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+    except ValueError as error:
+        print(f"DEVIN_WEBHOOK_URL is not a usable URL: {error}", file=sys.stderr)
+        return 1
+
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             print(f"sent {args.alert} alert for {branch}, webhook returned {response.status}")

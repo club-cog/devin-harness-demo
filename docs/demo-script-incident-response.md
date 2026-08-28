@@ -56,6 +56,9 @@ watch what happens without anybody typing a prompt."
 uv run python incident-demo/scripts/fire_alert.py --branch demo/incident-<stamp>
 ```
 
+`demo/incident-<stamp>` is a placeholder. Substitute the branch name the seed
+script printed, or drop `--branch` and it uses the branch you are on.
+
 Show the payload for a few seconds: service, endpoint, first seen, observed rate,
 affected callers, and the links to logs, trace and runbook. Then point at the new
 session appearing in the list.
@@ -108,7 +111,7 @@ it is wrong you have read a write-up and lost two minutes."
 Approve in one line, in the same session or a new one with the remediation playbook:
 
 ```
-@playbook:playbook-<remediation playbook id> Diagnosis accepted, fix it: validate
+@playbook:playbook-<id of the remediation playbook you registered> Diagnosis accepted, fix it: validate
 at the boundary, keep the domain guard, add the regression tests you say are
 missing, and confirm a valid window returns the same anomaly count as before.
 ```
